@@ -1,4 +1,4 @@
-package test.spl;
+package test.integration;
 
 import java.net.URI;
 import java.util.List;

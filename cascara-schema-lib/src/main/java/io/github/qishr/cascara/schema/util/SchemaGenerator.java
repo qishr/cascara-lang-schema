@@ -61,6 +61,7 @@ import io.github.qishr.cascara.common.service.SPL;
 import io.github.qishr.cascara.common.service.SPL.ProviderProperty;
 import io.github.qishr.cascara.common.service.ServiceMetadata;
 import io.github.qishr.cascara.common.trackable.property.TrackableProperty;
+import io.github.qishr.cascara.common.type.AbstractTypeDescriptor;
 import io.github.qishr.cascara.common.type.PrimitiveType;
 import io.github.qishr.cascara.common.type.ScalarDescriptor;
 import io.github.qishr.cascara.common.type.TypeDescriptor;
@@ -382,6 +383,9 @@ public final class SchemaGenerator {
                 TypeDescriptor<?> typeDescriptor = getTypeDescriptor(type);
                 if (typeDescriptor instanceof ScalarDescriptor<?> descriptor) {
                     descriptor.populateSchema(node);
+                } if (typeDescriptor instanceof AbstractTypeDescriptor<?> descriptor) {
+                    // Anything other than scalar
+                    descriptor.populateSchema(node);
                 }
             }
         }
@@ -580,9 +584,19 @@ public final class SchemaGenerator {
     }
 
     private static boolean shouldInclude(Field field, boolean isSchemaDefinition) {
-        // If the class is annotated with @SchemaDefinition, include only fields
-        // that are annotated with @SchemaProperty
+        // If the concrete class is annotated with @SchemaDefinition, include
+        // only fields that are annotated with @SchemaProperty
         if (isSchemaDefinition) {
+            if (field.isAnnotationPresent(SchemaProperty.class)) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        // If the declaring class is annotated with @SchemaDefinition, include
+        // only fields that are annotated with @SchemaProperty
+        if (field.getDeclaringClass().isAnnotationPresent(SchemaDefinition.class)) {
             if (field.isAnnotationPresent(SchemaProperty.class)) {
                 return true;
             } else {
@@ -674,10 +688,11 @@ public final class SchemaGenerator {
             }
         }
 
-        throw new IllegalStateException(
-            "List field " + field.getName() +
-            " in " + field.getDeclaringClass().getName() +
-            " must declare a concrete generic type"
+        throw new SchemaException(
+            SchemaMessage.NOT_CONCRETE,
+            field.getName(),
+            field.getType().getSimpleName(),
+            field.getDeclaringClass().getName()
         );
     }
 

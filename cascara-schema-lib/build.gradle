@@ -30,7 +30,6 @@ dependencies {
     testImplementation 'org.mockito:mockito-core'
     testImplementation 'org.mockito:mockito-junit-jupiter'
 
-
     // Cascara
     implementation "io.github.qishr:cascara-common"
     implementation "io.github.qishr:cascara-common-io"

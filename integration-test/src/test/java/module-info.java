@@ -32,7 +32,7 @@
 // you do not wish to do so, delete this exception statement from your
 // version.
 
-module test.spl {
+module test.integration {
     requires java.net.http;
     requires cascara.common;
     requires cascara.common.io;
@@ -48,7 +48,7 @@ module test.spl {
     requires org.mockito;
 
 
-    exports test.spl;
+    exports test.integration;
 
-    opens test.spl;
+    opens test.integration;
 }

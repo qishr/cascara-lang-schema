@@ -2,9 +2,9 @@ plugins {
     id "java"
 }
 
-tasks.register('buildModule') {
+tasks.register('buildArtifact') {
     group = 'build'
-    description = 'Builds only cascara-common-lib and cascara-test-common-junit'
+    description = 'Builds only cascara-schema-lib'
 
     dependsOn(
         project(':cascara-schema-lib').tasks.named('build')

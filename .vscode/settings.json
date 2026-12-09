@@ -1,8 +1,18 @@
 {
-    "java.configuration.updateBuildConfiguration": "automatic",
     "java.compile.nullAnalysis.mode": "automatic",
+    "java.compile.nullAnalysis.nullable": [
+        "io.github.qishr.cascara.common.annotation.Nullable",
+    ],
+    "java.compile.nullAnalysis.nonnull": [
+        "io.github.qishr.cascara.common.annotation.NonNull",
+    ],
 
+    "java.configuration.updateBuildConfiguration": "automatic",
 
+    "java.project.outputPath": "build/classes/java/main",
+    "files.exclude": {
+        "**/bin": true
+    },
 
     "java.test.defaultConfig": "test",
     "java.test.config": [
@@ -29,8 +39,5 @@
         },
     ],
 
-    "java.project.outputPath": "build/classes/java/main",
-    "files.exclude": {
-        "**/bin": true
-    },
+    "workbench.colorTheme": "Amber-ish on Blue",
 }

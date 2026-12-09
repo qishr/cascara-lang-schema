@@ -1,4 +1,4 @@
-package test.spl;
+package test.integration;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 

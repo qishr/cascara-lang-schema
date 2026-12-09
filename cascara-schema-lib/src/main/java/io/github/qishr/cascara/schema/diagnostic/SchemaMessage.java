@@ -69,11 +69,12 @@ public enum SchemaMessage implements LocalizableMessage {
     RESOLUTION_FAILED_REASON("SCHEMA-503", "Resolution failed for {0}: {1}"),
     RESOLUTION_FAILED_RELATIVE("SCHEMA-504", "Resolution failed for {0} realtive to {1}"),
     NODE_NOT_FOUND("SCHEMA-511", "Could not find node for fragment {0}"),
-    META_INITIALIZATION_FAILURE("SCHEMA-512", "Failed to initialize built-in meta-schemas."),
+    META_INITIALIZATION_FAILURE("SCHEMA-512", "Failed to initialize built-in meta-schemas"),
 
     // Generator
     GENERATOR("SCHEMA-601", "Error: {0}"),
-    NOT_OBJECT("SCHEMA-602", "Path does not resolve to an object: {0}."),
+    NOT_OBJECT("SCHEMA-602", "Path does not resolve to an object: {0}"),
+    NOT_CONCRETE("SCHEMA-603", "Field \"{0}\" of type \"{1}\" in \"{2}\" must declare a concrete type parameter"),
 
     // Validator
     VALIDATION_WARNING("SCHEMA-601", "Validation warning: {0}"),
@@ -85,10 +86,10 @@ public enum SchemaMessage implements LocalizableMessage {
     LESS_THAN_MIN_VALUE("SCHEMA-607", "Value {0} is less than the minimum allowed ({1})"),
     LESS_THAN_MIN_LENGTH("SCHEMA-608","Length {0} is less than the minimum allowed ({1})"),
     LESS_THAN_MIN_ITEMS("SCHEMA-609", "Expected an array with at least {0} items."),
-    LESS_THAN_MIN_ITEMS_2("SCHEMA-610", "Array has too few items ({0}). Minimum required is {1}."),
+    LESS_THAN_MIN_ITEMS_2("SCHEMA-610", "Array has too few items ({0}). Minimum required is {1}"),
     MORE_THAN_MAX_VALUE("SCHEMA-611", "Value {0} is more than the maximum allowed ({1})"),
     MORE_THAN_MAX_LENGTH("SCHEMA-612", "Length {0} is more than the maximum allowed ({1})"),
-    MORE_THAN_MAX_ITEMS("SCHEMA-613", "Array has too many items ({0}). Maximum allowed is {1}."),
+    MORE_THAN_MAX_ITEMS("SCHEMA-613", "Array has too many items ({0}). Maximum allowed is {1}"),
     NOT_ALLOWED_IN_LIST("SCHEMA-614", "Value '{0}' is not in allowed list. Allowed values: {1}"),
     BROKEN_SCHEMA_REF("SCHEMA-615", "Broken schema reference: {0} ({1})"),
     TARGET_IS_NULL("SCHEMA-616", "Target of reference '{0}' is null");
